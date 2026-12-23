@@ -1,0 +1,334 @@
+@baseUrl = http://localhost:3102
+@missingId = 00000000-0000-4000-8000-000000000000
+@date = 2035-06-15
+@film = {{filmCreated.response.body.$.id}}
+@hall = {{hallCreated.response.body.$.id}}
+@hallName = {{hallCreated.response.body.$.name}}
+@showing = {{showingCreated.response.body.$.id}}
+@booking = {{bookingCreated.response.body.$.id}}
+@spareFilm = {{spareFilmCreated.response.body.$.id}}
+@spareHall = {{spareHallCreated.response.body.$.id}}
+
+###
+GET {{baseUrl}}/films
+
+###
+# @name filmCreated
+POST {{baseUrl}}/films
+Content-Type: application/json
+
+{"title":"Interstellar","durationMinutes":169,"releaseYear":2014}
+
+###
+POST {{baseUrl}}/films
+Content-Type: application/json
+
+{"title":"Interstellar","durationMinutes":169}
+
+###
+POST {{baseUrl}}/films
+Content-Type: application/json
+
+{"title":"Interstellar","durationMinutes":"169","releaseYear":2014}
+
+###
+GET {{baseUrl}}/films/{{film}}
+
+###
+GET {{baseUrl}}/films/{{missingId}}
+
+###
+PATCH {{baseUrl}}/films/{{film}}
+Content-Type: application/json
+
+{"title":"Interstellar: IMAX"}
+
+###
+PATCH {{baseUrl}}/films/{{film}}
+Content-Type: application/json
+
+{"releaseYear":"2014"}
+
+###
+PATCH {{baseUrl}}/films/{{missingId}}
+Content-Type: application/json
+
+{"title":"Another title"}
+
+###
+# @name hallCreated
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Hall {{$guid}}","rows":3,"seatsPerRow":5}
+
+###
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Hall 1","rows":3}
+
+###
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Hall 1","rows":"3","seatsPerRow":5}
+
+###
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Hall 1","rows":0,"seatsPerRow":5}
+
+###
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Hall 1","rows":3,"seatsPerRow":2.5}
+
+###
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"{{hallName}}","rows":3,"seatsPerRow":5}
+
+###
+GET {{baseUrl}}/halls
+
+###
+GET {{baseUrl}}/halls/{{hall}}
+
+###
+GET {{baseUrl}}/halls/{{missingId}}
+
+###
+# @name showingCreated
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"{{date}}T18:30:00+03:00","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"{{date}}T13:00:00Z","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"{{date}}T15:30:00Z","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{missingId}}","hallId":"{{hall}}","startsAt":"{{date}}T18:30:00+03:00","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{missingId}}","startsAt":"{{date}}T18:30:00+03:00","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"2035-02-30T18:30:00Z","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"2000-01-01T18:30:00Z","price":12500}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"{{date}}T18:30:00+03:00","price":0}
+
+###
+POST {{baseUrl}}/showings
+Content-Type: application/json
+
+{"filmId":"{{film}}","hallId":"{{hall}}","startsAt":"{{date}}T18:30:00+03:00","price":12.5}
+
+###
+GET {{baseUrl}}/showings
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}
+
+###
+GET {{baseUrl}}/showings?date={{date}}
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date={{date}}
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date={{date}}&page=1&limit=2&sort=asc
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date={{date}}&page=2&limit=2&sort=asc
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date={{date}}&page=3&limit=2&sort=asc
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date={{date}}&page=1&limit=2&sort=desc
+
+###
+GET {{baseUrl}}/showings?page=0
+
+###
+GET {{baseUrl}}/showings?page=1.5
+
+###
+GET {{baseUrl}}/showings?limit=0
+
+###
+GET {{baseUrl}}/showings?limit=101
+
+###
+GET {{baseUrl}}/showings?limit=2.5
+
+###
+GET {{baseUrl}}/showings?sort=invalid
+
+###
+GET {{baseUrl}}/showings?filmId={{film}}&date=2035-06-16
+
+###
+GET {{baseUrl}}/showings?date=15-06-2035
+
+###
+GET {{baseUrl}}/showings/{{showing}}
+
+###
+GET {{baseUrl}}/showings/{{missingId}}
+
+###
+GET {{baseUrl}}/showings/{{showing}}/seats
+
+###
+GET {{baseUrl}}/showings/{{missingId}}/seats
+
+###
+GET {{baseUrl}}/bookings
+
+###
+# @name bookingCreated
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1,"seat":1},{"row":1,"seat":2}]}
+
+###
+GET {{baseUrl}}/bookings
+
+###
+GET {{baseUrl}}/showings/{{showing}}/bookings
+
+###
+GET {{baseUrl}}/showings/{{missingId}}/bookings
+
+###
+POST {{baseUrl}}/showings/{{missingId}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1,"seat":1}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":2,"seat":1},{"row":2,"seat":1}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":4,"seat":1}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1,"seat":6}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1.5,"seat":1}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1,"seat":0}]}
+
+###
+POST {{baseUrl}}/showings/{{showing}}/bookings
+Content-Type: application/json
+
+{"seats":[{"row":1,"seat":3},{"row":1,"seat":1}]}
+
+###
+GET {{baseUrl}}/showings/{{showing}}/seats
+
+###
+DELETE {{baseUrl}}/bookings/{{booking}}
+
+###
+GET {{baseUrl}}/showings/{{showing}}/seats
+
+###
+DELETE {{baseUrl}}/bookings/{{booking}}
+
+###
+DELETE {{baseUrl}}/films/{{film}}
+
+###
+DELETE {{baseUrl}}/halls/{{hall}}
+
+###
+# @name spareFilmCreated
+POST {{baseUrl}}/films
+Content-Type: application/json
+
+{"title":"Arrival","durationMinutes":116,"releaseYear":2016}
+
+###
+# @name spareHallCreated
+POST {{baseUrl}}/halls
+Content-Type: application/json
+
+{"name":"Spare hall {{$guid}}","rows":2,"seatsPerRow":2}
+
+###
+DELETE {{baseUrl}}/films/{{spareFilm}}
+
+###
+DELETE {{baseUrl}}/films/{{spareFilm}}
+
+###
+DELETE {{baseUrl}}/halls/{{spareHall}}
+
+###
+DELETE {{baseUrl}}/halls/{{spareHall}}
